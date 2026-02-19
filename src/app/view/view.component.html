@@ -1,17 +1,18 @@
-<div class="container">
- <h1 style="color: rgba(18, 211, 63, 0.779); text-align: center;">View Blog</h1>
- <a href="#" routerLink="/list" class="btn btn-primary">Back</a><br/><br/>
- <div>
- <strong>ID:</strong>
- <p>{{ blog._id }}</p>
- </div>
+<section class="surface-card view-shell">
+  <div class="view-header">
+    <a routerLink="/list" class="btn btn-outline-secondary">← Back</a>
+  </div>
 
- <div>
- <strong>Title:</strong>
- <p>{{ blog.title }}</p>
- </div>
-  <div>
- <strong>Body:</strong>
- <p>{{ blog.body }}</p>
- </div>
-</div>
+  <div *ngIf="isLoading" class="status">Loading post…</div>
+  <div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+
+  <article *ngIf="blog && !isLoading" class="post-details">
+    <h2>{{ blog.title }}</h2>
+    <p class="meta">Post ID: {{ blog._id }}</p>
+    <p class="body">{{ blog.body }}</p>
+
+    <div class="actions">
+      <a [routerLink]="['/edit', blog._id]" class="btn btn-primary">Edit Post</a>
+    </div>
+  </article>
+</section>
