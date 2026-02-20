@@ -5,16 +5,17 @@ import { InsertComponent } from './insert/insert.component';
 import { EditComponent } from './edit/edit.component';
 import { ViewComponent } from './view/view.component';
 
-// Export the routes array
 export const routes: Routes = [
-  { path: '', component: ListComponent },
+  { path: '', redirectTo: '/list', pathMatch: 'full' },
+  { path: 'list', component: ListComponent },
   { path: 'insert', component: InsertComponent },
   { path: 'edit/:id', component: EditComponent },
-  { path: 'view/:id', component: ViewComponent }
+  { path: 'view/:id', component: ViewComponent },
+  { path: '**', redirectTo: '/list' }
 ];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
   exports: [RouterModule]
 })
-export class AppRoutingModule { }
+export class AppRoutingModule {}

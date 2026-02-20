@@ -1,0 +1,59 @@
+.list-shell {
+  padding: 1.5rem;
+}
+
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.list-header h2 {
+  margin: 0;
+}
+
+.list-header p {
+  margin: 0.3rem 0 0;
+  color: #667085;
+}
+
+.post-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.post-card {
+  border: 1px solid #e3e9f4;
+  border-radius: 12px;
+  padding: 1rem;
+  background: #fbfcff;
+}
+
+.post-card h3 {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  font-size: 1.05rem;
+}
+
+.post-card p {
+  margin-bottom: 0.85rem;
+  color: #344054;
+  min-height: 72px;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.status {
+  padding: 0.9rem;
+  border-radius: 10px;
+  background: #f8faff;
+  color: #344054;
+  margin-bottom: 1rem;
+}

@@ -1,26 +1,27 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
-import { HttpClient } from '@angular/common/http';
-import { ReactiveFormsModule, FormsModule, } from '@angular/forms';
-import { RouterModule, } from '@angular/router';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
+import { BlogService } from '../blog.service';
 
 @Component({
-  imports: [CommonModule, ReactiveFormsModule, RouterModule], 
+  imports: [CommonModule, ReactiveFormsModule, RouterModule],
   selector: 'app-edit',
   standalone: true,
-  templateUrl: './edit.component.html'
+  templateUrl: './edit.component.html',
+  styleUrls: ['./edit.component.scss']
 })
 export class EditComponent implements OnInit {
   form: FormGroup;
-  // blogId: string;
+  blogId = '';
+  isLoading = true;
+  errorMessage = '';
 
   constructor(
     private fb: FormBuilder,
     private route: ActivatedRoute,
     private router: Router,
-    private http: HttpClient
+    private blogService: BlogService
   ) {
     this.form = this.fb.group({
       title: ['', Validators.required],
@@ -28,18 +29,33 @@ export class EditComponent implements OnInit {
     });
   }
 
-  ngOnInit() {
-    // this.blogId = this.route.snapshot.params['id'];
-    // Load blog data here
+  ngOnInit(): void {
+    this.blogId = this.route.snapshot.params['id'];
+    this.blogService.find(this.blogId).subscribe({
+      next: (blog) => {
+        this.form.patchValue({ title: blog.title, body: blog.body });
+        this.isLoading = false;
+      },
+      error: () => {
+        this.errorMessage = 'We could not load this post for editing.';
+        this.isLoading = false;
+      }
+    });
   }
 
-  submit() {
-    if (this.form.valid) {
-      // Submit logic here
+  submit(): void {
+    if (this.form.invalid) {
+      return;
     }
+
+    this.blogService.update(this.blogId, this.form.value).subscribe({
+      next: () => this.router.navigateByUrl('/list'),
+      error: () => {
+        this.errorMessage = 'Update failed. Please try again.';
+      }
+    });
   }
 
-  // Add getter for form controls
   get f() {
     return this.form.controls;
   }

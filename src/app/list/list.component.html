@@ -1,24 +1,29 @@
-<div class="container">
- <h1 style="color: blue; text-align: center;">List of Blogs</h1>
-  <a routerLink="/insert">Create Blog</a>
+<section class="surface-card list-shell">
+  <div class="list-header">
+    <div>
+      <h2>All blog posts</h2>
+      <p>Track every article and keep your content library tidy.</p>
+    </div>
+    <a routerLink="/insert" class="btn btn-primary">+ New Post</a>
+  </div>
 
- <table class="table table-bordered">
- <tr>
- <th>Title</th>
- <th>Body</th>
- <th width="220px">Action</th>
- </tr>
- <tr *ngFor="let blog of blogs">
- <td>{{ blog.title }}</td>
- <td>{{ blog.body }}</td>
- <td>
- <!-- <a href="#" [routerLink]="['../view',blog._id]" class="btn btn-info">View</a>
-  <a [routerLink]="['/edit', blog._id]" class="btn btn-primary">Edit</a> -->
-<a [routerLink]="['/edit', blog._id]">Edit</a>
-<a [routerLink]="['/view', blog._id]">View</a>
- <button type="button" (click)="deleteBlog(blog)" class="btn btn-danger">
- Delete</button>
- </td>
- </tr>
- </table>
-</div>
+  <div *ngIf="isLoading" class="status">Loading posts…</div>
+  <div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+
+  <div *ngIf="!isLoading && !errorMessage && blogs.length === 0" class="status empty">
+    No posts yet. Start by creating your first blog entry.
+  </div>
+
+  <div class="post-grid" *ngIf="!isLoading && blogs.length > 0">
+    <article class="post-card" *ngFor="let blog of blogs">
+      <h3>{{ blog.title }}</h3>
+      <p>{{ blog.body }}</p>
+
+      <div class="actions">
+        <a [routerLink]="['/view', blog._id]" class="btn btn-outline-primary btn-sm">View</a>
+        <a [routerLink]="['/edit', blog._id]" class="btn btn-outline-secondary btn-sm">Edit</a>
+        <button type="button" (click)="deleteBlog(blog)" class="btn btn-outline-danger btn-sm">Delete</button>
+      </div>
+    </article>
+  </div>
+</section>

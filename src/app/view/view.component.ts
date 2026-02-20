@@ -1,29 +1,35 @@
 import { Component, OnInit } from '@angular/core';
 import { BlogService } from '../blog.service';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { RouterModule,} from '@angular/router';
 import { Blog } from '../blog';
+
 @Component({
- selector: 'app-view',
-standalone: true,
- templateUrl: './view.component.html',
- styleUrls: ['./view.component.scss']
+  selector: 'app-view',
+  standalone: true,
+  imports: [CommonModule, RouterModule],
+  templateUrl: './view.component.html',
+  styleUrls: ['./view.component.scss']
 })
 export class ViewComponent implements OnInit {
-id!: string;
-blog!: Blog;
+  id = '';
+  blog?: Blog;
+  isLoading = true;
+  errorMessage = '';
 
- constructor(
- public blogService: BlogService,
- private route: ActivatedRoute,
- private router: Router
- ) { }
+  constructor(public blogService: BlogService, private route: ActivatedRoute) {}
 
- ngOnInit(): void {
- this.id = this.route.snapshot.params['id'];
-  this.blogService.find(this.id).subscribe((data: Blog)=>{
- this.blog = data;
- });
- }
+  ngOnInit(): void {
+    this.id = this.route.snapshot.params['id'];
+    this.blogService.find(this.id).subscribe({
+      next: (data: Blog) => {
+        this.blog = data;
+        this.isLoading = false;
+      },
+      error: () => {
+        this.errorMessage = 'Unable to load this post.';
+        this.isLoading = false;
+      }
+    });
+  }
 }
